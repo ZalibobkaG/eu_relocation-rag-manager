@@ -12,7 +12,7 @@ rag-relocation-eu/
 │   ├── models/         # таблицы БД (chunks)
 │   ├── repositories/   # SQL-запросы: векторный и полнотекстовый поиск
 │   ├── schemas/        # Pydantic-схемы запросов и ответов
-│   ├── services/       # эмбеддинги FRIDA, гибридный поиск с RRF и LLM-reranker, граф LangGraph ассистента
+│   ├── services/       # эмбеддинги FRIDA, гибридный поиск с RRF и LLM-reranker, агент ассистента (create_agent, поиск по базе — инструмент агента)
 │   └── main.py
 ├── scripts/
 │   └── index_knowledge.py  # индексация базы знаний
