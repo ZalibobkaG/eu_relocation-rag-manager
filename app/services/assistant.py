@@ -5,6 +5,7 @@ from langchain.agents.middleware import ModelRequest, wrap_model_call
 from langchain.agents.structured_output import ToolStrategy
 from langchain.tools import tool
 from langchain_core.messages import HumanMessage
+from langfuse.langchain import CallbackHandler
 from langgraph.checkpoint.base import BaseCheckpointSaver
 from langgraph.graph.state import CompiledStateGraph
 
@@ -60,6 +61,12 @@ def build_agent(checkpointer: BaseCheckpointSaver) -> CompiledStateGraph:
 
 
 async def ask(agent: CompiledStateGraph, thread_id: str, question: str) -> AskResponse:
-    # Чекпоинтер по thread_id подгружает историю диалога и после ответа сохраняет новое состояние
-    result = await agent.ainvoke({"messages": [HumanMessage(question)]}, {"configurable": {"thread_id": thread_id}})
+    # Чекпоинтер по thread_id подгружает историю диалога и после ответа сохраняет новое состояние.
+    # CallbackHandler пишет вызовы модели и инструментов в Langfuse (ключи и адрес — LANGFUSE_* из .env);
+    # langfuse_session_id объединяет трейсы одного диалога в сессию
+    result = await agent.ainvoke({"messages": [HumanMessage(question)]}, {
+        "configurable": {"thread_id": thread_id},
+        "callbacks": [CallbackHandler()],
+        "metadata": {"langfuse_session_id": thread_id},
+    })
     return result["structured_response"]

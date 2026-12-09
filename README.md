@@ -47,6 +47,10 @@ docker compose up -d --build
 curl -X POST localhost:8010/ask -H 'Content-Type: application/json' -d '{"thread_id": "test-1", "question": "Сколько стоит ВНЖ?"}'
 ```
 
+## Трейсы в Langfuse
+
+Каждый `/ask` пишется в Langfuse Cloud: вызовы модели, поиск по базе, токены, время. Трейсы одного диалога объединены в сессию с id = `thread_id`. Ключи проекта — `LANGFUSE_*` в `.env` (см. `.env.example`).
+
 ## Индексация базы знаний
 
 Полная переиндексация `data/knowledge/**/*.md` в таблицу `chunks` (старые чанки удаляются). Запускать после каждой правки базы:
