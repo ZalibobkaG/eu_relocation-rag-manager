@@ -16,6 +16,8 @@ class Settings(BaseSettings):
     ai_api_key: str
     llm_provider: str = "deepseek"
     llm_model: str = "deepseek-flash"
+    # Модель-судья для автооценки (scripts/evaluate_assistant.py): другая и сильнее, чтобы не оценивать саму себя
+    judge_model: str = "deepseek-v4-pro"
 
     # Поиск: сколько кандидатов берёт каждый из двух поисков и сколько из них после RRF уходит в reranker,
     # сколько чанков reranker оставляет и максимальное косинусное расстояние для векторного поиска.
