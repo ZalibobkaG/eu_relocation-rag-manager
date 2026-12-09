@@ -12,8 +12,13 @@ class Settings(BaseSettings):
     embedding_model: str = "ai-forever/FRIDA"
     embedding_dimensions: int = 1536
 
-    # Поиск: сколько кандидатов берёт каждый из двух поисков, сколько чанков остаётся после RRF
-    # и максимальное косинусное расстояние для векторного поиска.
+    # LLM для reranker и ответов: провайдер и модель для init_chat_model из LangChain
+    ai_api_key: str
+    llm_provider: str = "deepseek"
+    llm_model: str = "deepseek-flash"
+
+    # Поиск: сколько кандидатов берёт каждый из двух поисков и сколько из них после RRF уходит в reranker,
+    # сколько чанков reranker оставляет и максимальное косинусное расстояние для векторного поиска.
     # 0.8 подобран на 20 тестовых вопросах: нерелевантные начинались с 0.833
     search_candidates: int = 20
     search_top_k: int = 5

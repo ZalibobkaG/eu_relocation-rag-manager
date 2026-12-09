@@ -7,12 +7,12 @@ RAG-ассистент для EU Relocation: отвечает на вопрос�
 ```
 rag-relocation-eu/
 ├── app/
-│   ├── api/            # роуты FastAPI: /health, /search
+│   ├── api/            # роуты FastAPI: /health, /search, /ask
 │   ├── core/           # настройки из .env (config.py), async-сессия SQLAlchemy (db.py)
 │   ├── models/         # таблицы БД (chunks)
 │   ├── repositories/   # SQL-запросы: векторный и полнотекстовый поиск
 │   ├── schemas/        # Pydantic-схемы запросов и ответов
-│   ├── services/       # эмбеддинги FRIDA, гибридный поиск с RRF
+│   ├── services/       # эмбеддинги FRIDA, гибридный поиск с RRF и LLM-reranker, ответ ассистента
 │   └── main.py
 ├── scripts/
 │   └── index_knowledge.py  # индексация базы знаний
