@@ -5,6 +5,7 @@ from app.models.chunk import Chunk
 
 
 async def replace_chunks(session: AsyncSession, chunks: list[Chunk]):
+    # Удаляем все старые чанки и добавляем новые. Вызывается в скрипте индексации
     await session.execute(delete(Chunk))
     session.add_all(chunks)
 

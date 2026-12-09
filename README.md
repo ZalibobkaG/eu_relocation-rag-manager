@@ -1,15 +1,21 @@
 # RAG Relocation EU
 
-RAG-ассистент для EU Relocation: отвечает на вопросы о переезде в Европу по базе знаний компании. План и решения — [PLAN.md](PLAN.md).
+RAG-ассистент для EU Relocation: отвечает на вопросы о переезде в Европу по базе знаний компании.
 
 ## Структура
 
 ```
 rag-relocation-eu/
 ├── app/
-│   ├── api/            # роуты FastAPI
+│   ├── api/            # роуты FastAPI: /health, /search
 │   ├── core/           # настройки из .env (config.py), async-сессия SQLAlchemy (db.py)
+│   ├── models/         # таблицы БД (chunks)
+│   ├── repositories/   # SQL-запросы: векторный и полнотекстовый поиск
+│   ├── schemas/        # Pydantic-схемы запросов и ответов
+│   ├── services/       # эмбеддинги FRIDA, гибридный поиск с RRF
 │   └── main.py
+├── scripts/
+│   └── index_knowledge.py  # индексация базы знаний
 ├── migrations/         # Alembic (async), применяются при старте контейнера
 ├── data/
 │   ├── knowledge/      # база знаний в Markdown (сейчас примеры)
