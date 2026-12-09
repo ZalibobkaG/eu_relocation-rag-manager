@@ -10,8 +10,14 @@ from app.models.chunk import Chunk  # noqa: F401  — чтобы таблица 
 fileConfig(context.config.config_file_name)
 
 
+def include_name(name, type_, parent_names):
+    # Таблицы checkpoint* создаёт и мигрирует сам LangGraph (память диалогов).
+    # Без фильтра autogenerate видит их в БД, но не в моделях, и пишет миграцию на удаление
+    return not (type_ == "table" and name.startswith("checkpoint"))
+
+
 def run_sync_migrations(connection: Connection):
-    context.configure(connection=connection, target_metadata=Base.metadata)
+    context.configure(connection=connection, target_metadata=Base.metadata, include_name=include_name)
     with context.begin_transaction():
         context.run_migrations()
 

@@ -12,7 +12,7 @@ rag-relocation-eu/
 │   ├── models/         # таблицы БД (chunks)
 │   ├── repositories/   # SQL-запросы: векторный и полнотекстовый поиск
 │   ├── schemas/        # Pydantic-схемы запросов и ответов
-│   ├── services/       # эмбеддинги FRIDA, гибридный поиск с RRF и LLM-reranker, ответ ассистента
+│   ├── services/       # эмбеддинги FRIDA, гибридный поиск с RRF и LLM-reranker, граф LangGraph ассистента
 │   └── main.py
 ├── scripts/
 │   └── index_knowledge.py  # индексация базы знаний
@@ -38,6 +38,14 @@ docker compose up -d --build
 | Postgres с хоста | localhost:55433 |
 
 Остановить: `docker compose down`. `docker compose down -v` удаляет и данные БД.
+
+## Вопрос ассистенту
+
+`POST /ask` с `{"thread_id": "...", "question": "..."}`. История диалога хранится в Postgres по `thread_id` (таблицы `checkpoint*` создаёт LangGraph при старте API, Alembic их не трогает).
+
+```bash
+curl -X POST localhost:8010/ask -H 'Content-Type: application/json' -d '{"thread_id": "test-1", "question": "Сколько стоит ВНЖ?"}'
+```
 
 ## Индексация базы знаний
 
