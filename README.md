@@ -1,6 +1,9 @@
 # RAG Relocation EU
 
-RAG-ассистент для EU Relocation: отвечает на вопросы о переезде в Европу по базе знаний компании.
+- RAG-ассистент для бизнеса: он отвечает клиентам в Telegram на русском языке, опираясь на базу знаний и базу данных компании.
+- Поиск гибридный: векторный (эмбеддинги FRIDA, pgvector, индекс HNSW) и полнотекстовый Postgres объединяются через Reciprocal Rank Fusion, затем результаты отбирает LLM-reranker.
+- Агент на LangChain (LangGraph) хранит историю диалогов в Postgres и сам выбирает инструменты; Telegram id для платежей передаётся через ToolRuntime, поэтому модель не может его подменить и показать чужие данные.
+- Стек: Python, FastAPI (async), SQLAlchemy 2 + asyncpg, Alembic, PostgreSQL, aiogram, DeepSeek (интегрировать другую - поменять две строчки), Docker Compose; трейсы и автооценка ответов на эталонном наборе вопросов (LLM-as-a-judge) — в Langfuse.
 
 ## Структура
 
