@@ -1,0 +1,29 @@
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    postgres_user: str
+    postgres_password: str
+    postgres_host: str
+    postgres_port: int
+    postgres_db: str
+
+    # Эмбеддинги: FRIDA (ai-forever), считается локально; размер вектора зависит от модели
+    embedding_model: str = "ai-forever/FRIDA"
+    embedding_dimensions: int = 1536
+
+    # Поиск: сколько кандидатов берёт каждый из двух поисков, сколько чанков остаётся после RRF
+    # и максимальное косинусное расстояние для векторного поиска.
+    # 0.8 подобран на 20 тестовых вопросах: нерелевантные начинались с 0.833
+    search_candidates: int = 20
+    search_top_k: int = 5
+    max_distance: float = 0.8
+
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
+    @property
+    def database_url(self) -> str:
+        return f"postgresql+asyncpg://{self.postgres_user}:{self.postgres_password}@{self.postgres_host}:{self.postgres_port}/{self.postgres_db}"
+
+
+settings = Settings()

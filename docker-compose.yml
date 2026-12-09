@@ -1,0 +1,35 @@
+# Локальный запуск: docker compose up -d --build
+# API: http://localhost:8010/docs
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    env_file: .env
+    ports:
+      - "127.0.0.1:55433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: .
+    env_file: .env
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+    ports:
+      - "127.0.0.1:8010:8000"
+    volumes:
+      # База знаний с хоста: правка MD не требует пересборки образа, только переиндексации
+      - ./data:/srv/data:ro
+      # Кэш моделей Hugging Face: FRIDA скачивается один раз
+      - ${HOME}/.cache/huggingface:/root/.cache/huggingface
+    depends_on:
+      postgres: {condition: service_healthy}
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

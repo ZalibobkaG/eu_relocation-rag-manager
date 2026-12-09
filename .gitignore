@@ -1,0 +1,48 @@
+# --- Секреты и окружение ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+secrets/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.python-version
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# --- Логи ---
+*.log
+logs/
+
+# --- Загруженные файлы пользователей (сканы паспортов и т.д.) ---
+uploads/
+
+# --- Фронтенд (на будущее) ---
+node_modules/
+.next/
+.nuxt/
+
+# --- IDE и ОС ---
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# --- Claude Code: локальные настройки ---
+.claude/settings.local.json
+PLAN.md
