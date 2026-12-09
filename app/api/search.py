@@ -9,4 +9,4 @@ router = APIRouter()
 
 @router.post("/search")
 async def search_knowledge(payload: SearchRequest, session: SessionDep) -> list[FoundChunk]:
-    return await search(session, payload.question)
+    return await search(session, payload.question, payload.country)

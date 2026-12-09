@@ -10,6 +10,7 @@ from langgraph.graph.state import CompiledStateGraph
 
 from app.core.db import session_factory
 from app.schemas.ask import AskResponse
+from app.schemas.search import KnowledgeSearchInput
 from app.services.knowledge import search
 from app.services.llm import get_llm
 
@@ -24,11 +25,13 @@ SYSTEM_PROMPT = Path("data/assistant_rules.md").read_text(encoding="utf-8") + ""
 """
 
 
-@tool
-async def search_knowledge_base(query: str) -> str:
-    """Ищет фрагменты базы знаний компании о переезде в Европу. Возвращает фрагменты с id или сообщение, что ничего не найдено."""
+# args_schema: описания аргументов для модели — через Pydantic Field, как в документации LangChain (tools)
+@tool(args_schema=KnowledgeSearchInput)
+async def search_knowledge_base(query: str, country: str | None) -> str:
+    """Ищет фрагменты базы знаний компании о переезде в Европу. Если указана страна, ищет только в её разделах и в общих.
+    Возвращает фрагменты с id или сообщение, что ничего не найдено."""
     async with session_factory() as session:
-        found_chunks = await search(session, query)
+        found_chunks = await search(session, query, country)
     if not found_chunks:
         return "В базе знаний ничего не найдено."
     # Метки [id N] нужны, чтобы модель указала в source_ids, откуда взяты факты
