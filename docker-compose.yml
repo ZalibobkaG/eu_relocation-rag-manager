@@ -31,5 +31,17 @@ services:
       postgres: {condition: service_healthy}
     restart: unless-stopped
 
+  # Telegram-бот: тот же образ, но FRIDA не грузит — ответы берёт у api через POST /ask
+  bot:
+    build: .
+    command: python -m app.bot
+    env_file: .env
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+    depends_on:
+      - api
+    restart: unless-stopped
+
 volumes:
   postgres_data:

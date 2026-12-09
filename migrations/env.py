@@ -6,6 +6,7 @@ from sqlalchemy import Connection
 
 from app.core.db import Base, engine
 from app.models.chunk import Chunk  # noqa: F401  — чтобы таблица попала в Base.metadata для autogenerate
+from app.models.telegram_user import TelegramUser  # noqa: F401
 
 fileConfig(context.config.config_file_name)
 
