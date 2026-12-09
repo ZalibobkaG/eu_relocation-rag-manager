@@ -1,0 +1,16 @@
+# Выдуманные клиенты и платежи для разработки. Загрузка: python -m scripts.load_business_data
+# Телефон — «+» и только цифры. Свой настоящий номер сюда не писать (репозиторий открытый):
+# DEMO_CLIENT_PHONE из .env подставляется первому клиенту при загрузке.
+
+- full_name: Иванов Алексей Сергеевич
+  phone: "+77000000001"
+  payments:
+    - {service: Рабочая виза, amount_eur: 1000, status: paid, due_date: 2026-10-01, paid_at: 2026-09-28}
+    - {service: Рабочая виза, amount_eur: 1000, status: pending, due_date: 2026-12-20, paid_at: null}
+- full_name: Каримова Дилноза Бахтиёровна
+  phone: "+998900000002"
+  payments:
+    - {service: ВНЖ, amount_eur: 2500, status: paid, due_date: 2026-08-15, paid_at: 2026-08-10}
+- full_name: Нурланов Ерлан Маратович
+  phone: "+77000000003"
+  payments: []

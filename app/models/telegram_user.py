@@ -18,5 +18,10 @@ class TelegramUser(Base):
     last_name: Mapped[str | None]
     language_code: Mapped[str | None]
     is_premium: Mapped[bool]
+    # ФИО и телефон со слов клиента (текстом). Не подтверждены, к платежам по ним доступа нет
+    full_name: Mapped[str | None]
+    phone: Mapped[str | None]
+    # true — телефон пришёл кнопкой «Поделиться контактом»: Telegram подтверждает, что номер его
+    phone_verified: Mapped[bool] = mapped_column(server_default="false")
     first_seen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     last_seen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

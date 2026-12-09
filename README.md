@@ -9,18 +9,20 @@ rag-relocation-eu/
 ├── app/
 │   ├── api/            # роуты FastAPI: /health, /search, /ask
 │   ├── core/           # настройки из .env (config.py), async-сессия SQLAlchemy (db.py)
-│   ├── models/         # таблицы БД (chunks, telegram_users)
-│   ├── repositories/   # SQL-запросы: векторный и полнотекстовый поиск, сохранение клиентов Telegram
+│   ├── models/         # таблицы БД (chunks, telegram_users, vacancies, clients, payments)
+│   ├── repositories/   # SQL-запросы: векторный и полнотекстовый поиск, вакансии, клиенты и платежи, клиенты Telegram
 │   ├── schemas/        # Pydantic-схемы запросов и ответов
-│   ├── services/       # эмбеддинги FRIDA, гибридный поиск с RRF и LLM-reranker, агент ассистента (create_agent, поиск по базе — инструмент агента)
+│   ├── services/       # эмбеддинги FRIDA, гибридный поиск с RRF и LLM-reranker, агент ассистента (create_agent) и его инструменты: база знаний, вакансии, платежи, ФИО и телефон клиента
 │   ├── bot.py          # Telegram-бот: личка → POST /ask
 │   └── main.py
 ├── scripts/
 │   ├── index_knowledge.py     # индексация базы знаний
-│   └── evaluate_assistant.py  # автооценка ассистента в Langfuse
+│   ├── evaluate_assistant.py  # автооценка ассистента в Langfuse
+│   └── load_business_data.py  # выдуманные вакансии, клиенты и платежи из data/business
 ├── migrations/         # Alembic (async), применяются при старте контейнера
 ├── data/
 │   ├── knowledge/      # база знаний в Markdown (сейчас примеры)
+│   ├── business/       # выдуманные вакансии, клиенты и платежи (YAML)
 │   └── assistant_rules.md  # правила ответов для системного промпта
 ├── docker-compose.yml  # postgres (pgvector) + api + bot
 └── .env.example
@@ -43,7 +45,7 @@ docker compose up -d --build
 
 ## Вопрос ассистенту
 
-`POST /ask` с `{"thread_id": "...", "question": "..."}`. История диалога хранится в Postgres по `thread_id` (таблицы `checkpoint*` создаёт LangGraph при старте API, Alembic их не трогает).
+`POST /ask` с `{"thread_id": "...", "question": "..."}`. Необязательное `telegram_user_id` — для личных данных (платежи). История диалога хранится в Postgres по `thread_id` (таблицы `checkpoint*` создаёт LangGraph при старте API, Alembic их не трогает).
 
 ```bash
 curl -X POST localhost:8010/ask -H 'Content-Type: application/json' -d '{"thread_id": "test-1", "question": "Сколько стоит ВНЖ?"}'
@@ -62,6 +64,24 @@ curl -X POST localhost:8010/ask -H 'Content-Type: application/json' -d '{"thread
 2. `docker compose up -d --build bot`
 
 Логи: `docker compose logs -f bot`.
+
+## Вакансии, клиенты и платежи
+
+Данные «действующего бизнеса» — таблицы `vacancies`, `clients`, `payments` в том же Postgres. Тестовые данные выдуманы и лежат в `data/business/`; загрузка (старые записи этих таблиц удаляются):
+
+```bash
+docker compose run --rm api python -m scripts.load_business_data
+```
+
+Инструменты агента:
+
+| Инструмент | Что делает |
+|---|---|
+| `search_vacancies` | открытые вакансии по стране и профессии, обычный SQL-запрос |
+| `get_my_payments` | платежи того, кто пишет. Telegram id берётся из `ToolRuntime` (`context_schema=ClientContext`), а не у модели: назвав чужой номер, чужие платежи не получить |
+| `save_client_details` | сохраняет ФИО и телефон, написанные текстом, в `telegram_users`. Доступа к платежам не даёт |
+
+Клиента Telegram-пользователя находим только по номеру из кнопки «Поделиться контактом»: Telegram присылает номер самого пользователя, он хранится в `telegram_users` (`phone_verified = true`), `get_my_payments` каждый раз ищет клиента с этим номером. Чтобы проверить на себе, впишите свой телефон в `.env` (`DEMO_CLIENT_PHONE=+77001234567`) и перезагрузите данные: он достанется первому выдуманному клиенту. `run --rm` создаёт новый контейнер и читает свежий `.env`; `exec` в уже запущенном контейнере видит `.env` на момент его создания.
 
 ## Автооценка ассистента
 

@@ -8,4 +8,4 @@ router = APIRouter()
 
 @router.post("/ask")
 async def ask_assistant(payload: AskRequest, request: Request) -> AskResponse:
-    return await ask(request.app.state.assistant_agent, payload.thread_id, payload.question)
+    return await ask(request.app.state.assistant_agent, payload.thread_id, payload.question, payload.telegram_user_id)

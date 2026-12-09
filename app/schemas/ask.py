@@ -4,6 +4,7 @@ from pydantic import BaseModel, Field
 class AskRequest(BaseModel):
     thread_id: str = Field(description="id диалога: по нему хранится история. В Telegram — id чата клиента")
     question: str
+    telegram_user_id: int | None = Field(None, description="id клиента в Telegram: по нему инструменты находят его платежи. null — личные данные недоступны")
 
 
 class AskResponse(BaseModel):

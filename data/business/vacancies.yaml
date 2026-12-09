@@ -1,0 +1,13 @@
+# Выдуманные вакансии для разработки. Загрузка: python -m scripts.load_business_data
+# salary_eur — в месяц до вычета налогов
+
+- {country: de, city: Гамбург, profession: Водитель фуры (CE), employer: NordLogistik GmbH, salary_eur: 3300, housing: предоставляется, requirements: "Права CE и код 95, опыт от 2 лет, немецкий A2", is_open: true}
+- {country: de, city: Мюнхен, profession: Сварщик, employer: Bayern Metallbau, salary_eur: 3700, housing: компенсация 300 EUR, requirements: "Сварка MIG/MAG, опыт от 3 лет, признание квалификации", is_open: true}
+- {country: de, city: Берлин, profession: Электрик, employer: Spree Elektro, salary_eur: 3800, housing: нет, requirements: "Диплом электрика, опыт от 3 лет, немецкий B1", is_open: false}
+- {country: pl, city: Вроцлав, profession: Сварщик, employer: Odra Steel, salary_eur: 1900, housing: предоставляется, requirements: "Сварка MIG/MAG, опыт от 1 года", is_open: true}
+- {country: pl, city: Познань, profession: Складской рабочий, employer: WarehousePL, salary_eur: 1300, housing: предоставляется, requirements: "Без опыта, язык не нужен", is_open: true}
+- {country: lt, city: Вильнюс, profession: Водитель фуры (CE), employer: Baltic Trans, salary_eur: 2400, housing: предоставляется, requirements: "Права CE и код 95, опыт от 1 года", is_open: true}
+- {country: nl, city: Роттердам, profession: Складской рабочий, employer: Maas Logistics, salary_eur: 2300, housing: удерживается из зарплаты 400 EUR, requirements: "Базовый английский", is_open: true}
+- {country: fr, city: Лион, profession: Строитель, employer: Rhône Construction, salary_eur: 2200, housing: нет, requirements: "Опыт на стройке от 2 лет", is_open: true}
+- {country: gr, city: Салоники, profession: Сборщик урожая, employer: Agro Makedonia, salary_eur: 1100, housing: предоставляется, requirements: "Сезон апрель–октябрь, без опыта", is_open: true}
+- {country: gb, city: Бирмингем, profession: Водитель фуры (CE), employer: Midlands Haulage, salary_eur: 3600, housing: нет, requirements: "Права CE, опыт от 2 лет, английский B1", is_open: false}

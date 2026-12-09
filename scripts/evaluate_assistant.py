@@ -44,7 +44,7 @@ judge = init_chat_model(settings.judge_model, model_provider=settings.llm_provid
 
 
 async def answer_question(*, item, **kwargs) -> dict:
-    response = await ask(agent, f"eval-{uuid.uuid4()}", item.input["question"])
+    response = await ask(agent, f"eval-{uuid.uuid4()}", item.input["question"], telegram_user_id=None)
     return response.model_dump()
 
 
